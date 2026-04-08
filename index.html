@@ -528,8 +528,8 @@ body {
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
         </div>
         <div class="a-meta">
-          <div class="a-title" id="aTitle">hypersomnia</div>
-          <div class="a-sub">eccxo · музыка</div>
+          <div class="a-title" id="aTitle">I like the way you kiss me</div>
+          <div class="a-sub" id="aSub">· музыка</div>
         </div>
         <div class="a-ctrls">
           <button class="ac" id="prevBtn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
@@ -585,15 +585,15 @@ body {
 
 /* ══ TRACKS ══ */
 const TRACKS = [
-  { title: 'Hypersomnia', src: 'assets/music1.mp3' },
-  { title: 'Omega', src: 'assets/music2.mp3' },
-  { title: 'Metahesh', src: 'assets/music3.mp3' },
+  { title: 'I like the way you kiss me', artist: 'Artemas',   src: 'assets/music1.mp3' },
+  { title: 'Каждый раз',       artist: 'Монеточка',   src: 'assets/music2.mp3' },
 ];
 
 const audio    = document.getElementById('audioEl');
 let tracks     = TRACKS;
 let cur        = 0, isPlaying = false;
 const aTitle   = document.getElementById('aTitle');
+const aSub    = document.getElementById('aSub');
 const playIcon = document.getElementById('playIcon');
 const progFill = document.getElementById('progFill');
 const progBar  = document.getElementById('progBar');
@@ -603,6 +603,7 @@ function setPIcon(p){ playIcon.innerHTML = p ? '<path d="M6 19h4V5H6v14zm8-14v14
 function loadTrack(idx, autoplay=false){
   cur=(idx+tracks.length)%tracks.length;
   aTitle.textContent=tracks[cur].title;
+  aSub.textContent=(tracks[cur].artist||'') + ' · музыка';
   audio.src=tracks[cur].src;
   audio.volume=parseFloat(volSl.value);
   if(autoplay){ audio.play().then(()=>{isPlaying=true;setPIcon(true);}).catch(()=>{}); }
